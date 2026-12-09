@@ -1,0 +1,1222 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <meta name="apple-mobile-web-app-title" content="Речь № 14" />
+  <title>№ 14. Иегову прославляет чистый народ — Телесуфлёр</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', '-apple-system', 'BlinkMacSystemFont', 'Segoe UI', 'Roboto', 'sans-serif'],
+            mono: ['ui-monospace', 'SFMono-Regular', 'Menlo', 'Monaco', 'Consolas', 'monospace'],
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    :root {
+      --speech-font-size: 20px;
+    }
+
+    /* =====================================================================
+       APP-SHELL FLEX LAYOUT: ЖЁСТКАЯ ФИКСАЦИЯ ШАПКИ НА iPad SAFARI И ДЕСКТОПЕ
+       ===================================================================== */
+    html, body {
+      height: 100%;
+      height: 100dvh;
+      width: 100%;
+      margin: 0;
+      padding: 0;
+      overflow: hidden;
+      overscroll-behavior: none;
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    .app-shell {
+      display: flex;
+      flex-direction: column;
+      height: 100%;
+      width: 100%;
+      overflow: hidden;
+      position: relative;
+    }
+
+    header.top-bar {
+      flex: 0 0 auto;
+      z-index: 50;
+      padding-top: env(safe-area-inset-top);
+    }
+
+    /* Обёртка для скроллера и зафиксированной поверх него линии чтения */
+    .scroller-wrapper {
+      flex: 1 1 auto;
+      position: relative;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      min-height: 0;
+    }
+
+    /* Прокручивается ТОЛЬКО этот элемент */
+    main#speech-scroller {
+      flex: 1 1 auto;
+      overflow-y: auto;
+      overflow-x: hidden;
+      -webkit-overflow-scrolling: touch;
+      position: relative;
+      scroll-behavior: auto !important;
+      overscroll-behavior-y: contain;
+    }
+
+    .speech-body {
+      font-size: var(--speech-font-size);
+      line-height: 1.72;
+    }
+
+    .speech-body p {
+      margin-bottom: 1.05em;
+    }
+
+    .speech-body p:last-child {
+      margin-bottom: 0;
+    }
+
+    /* Сценические заметки */
+    .stage-note {
+      display: inline-block;
+      font-style: italic;
+      font-size: 0.88em;
+      padding: 0.12em 0.55em;
+      border-radius: 0.5rem;
+      background-color: rgba(100, 116, 139, 0.13);
+      color: #475569;
+    }
+    .dark .stage-note {
+      background-color: rgba(148, 163, 184, 0.18);
+      color: #cbd5e1;
+    }
+
+    /* Подсветка активного сегмента шкалы */
+    .segment-active {
+      box-shadow: 0 0 0 2px #ffffff, 0 0 14px rgba(0, 0, 0, 0.3);
+      filter: brightness(1.08);
+      z-index: 10;
+    }
+    .dark .segment-active {
+      box-shadow: 0 0 0 2px #0f172a, 0 0 16px rgba(255, 255, 255, 0.25);
+    }
+
+    /* Пульсация бейджа «ПО ВРЕМЕНИ СЕЙЧАС» */
+    @keyframes softPulse {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50% { opacity: 0.82; transform: scale(0.98); }
+    }
+    .now-badge {
+      animation: softPulse 2.2s ease-in-out infinite;
+    }
+
+    /* Линия чтения — зафиксирована в верхней трети видимой области #speech-scroller */
+    #readingGuide {
+      position: absolute;
+      left: 0;
+      right: 0;
+      top: 33%;
+      pointer-events: none;
+      z-index: 30;
+      transition: opacity 0.2s ease;
+    }
+    #readingGuide .guide-line {
+      height: 1.5px;
+      background: linear-gradient(90deg, transparent 0%, rgba(59, 130, 246, 0.35) 12%, rgba(59, 130, 246, 0.65) 50%, rgba(59, 130, 246, 0.35) 88%, transparent 100%);
+    }
+    .dark #readingGuide .guide-line {
+      background: linear-gradient(90deg, transparent 0%, rgba(96, 165, 250, 0.3) 12%, rgba(96, 165, 250, 0.6) 50%, rgba(96, 165, 250, 0.3) 88%, transparent 100%);
+    }
+
+    /* Аккуратный скроллбар внутри области чтения */
+    main#speech-scroller::-webkit-scrollbar {
+      width: 7px;
+    }
+    main#speech-scroller::-webkit-scrollbar-thumb {
+      background: rgba(100, 116, 139, 0.35);
+      border-radius: 9999px;
+    }
+  </style>
+</head>
+<body class="bg-slate-50 text-slate-900 dark:bg-slate-950 dark:text-slate-100 transition-colors duration-200">
+
+  <div class="app-shell">
+
+    <!-- ==================== ЗАФИКСИРОВАННАЯ ВЕРХНЯЯ ПАНЕЛЬ ==================== -->
+    <header id="topBar" class="top-bar bg-white/95 dark:bg-slate-900/95 backdrop-blur-md border-b border-slate-200 dark:border-slate-800 shadow-sm">
+      <div class="max-w-5xl mx-auto px-3 sm:px-5 pt-2 pb-2">
+
+        <!-- Главный ряд (всегда виден, даже в компактном режиме): Таймер + Старт/Пауза + Свернуть настройки -->
+        <div class="flex flex-wrap items-center justify-between gap-2">
+
+          <!-- Левая группа: Таймер + Текущая часть -->
+          <div class="flex items-center gap-2 sm:gap-3 flex-wrap">
+            <button
+              id="timerDisplayBtn"
+              type="button"
+              title="Нажмите, чтобы переключить: Прошло / Осталось"
+              class="flex items-baseline gap-1.5 px-3 py-1.5 rounded-xl bg-slate-100 dark:bg-slate-800 hover:bg-slate-200/80 dark:hover:bg-slate-700/80 transition cursor-pointer select-none border border-slate-200 dark:border-slate-700"
+            >
+              <span id="timerMain" class="font-mono text-2xl sm:text-3xl font-extrabold tracking-tight text-slate-900 dark:text-white">00:00</span>
+              <span id="timerSub" class="font-mono text-xs sm:text-sm font-semibold text-slate-500 dark:text-slate-400">/ 30:00</span>
+            </button>
+
+            <div id="currentPartBadge" class="flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs sm:text-sm font-semibold text-white shadow-sm transition-colors duration-300" style="background-color: #3b82f6;">
+              <span id="currentPartName">Вступление</span>
+              <span class="opacity-65">•</span>
+              <span id="currentPartLeft" class="font-mono">ост. 03:00</span>
+            </div>
+          </div>
+
+          <!-- Правая группа: Старт/Пауза + Статус + Кнопка компактного режима -->
+          <div class="flex items-center gap-1.5 sm:gap-2">
+            <button
+              id="startPauseBtn"
+              type="button"
+              class="px-4 py-2 rounded-xl font-bold text-xs sm:text-sm bg-emerald-600 hover:bg-emerald-700 active:scale-95 text-white shadow-sm transition flex items-center gap-1.5"
+            >
+              <span id="startPauseIcon">▶</span>
+              <span id="startPauseLabel">Старт</span>
+            </button>
+
+            <div id="scrollStatusBadge" class="hidden sm:block px-2.5 py-1.5 rounded-xl text-xs font-medium text-slate-500 dark:text-slate-400 bg-slate-100/90 dark:bg-slate-800/90 transition-colors">
+              Готово
+            </div>
+
+            <button
+              id="compactToggleBtn"
+              type="button"
+              title="Свернуть или развернуть дополнительные настройки"
+              class="px-2.5 py-2 rounded-xl text-xs font-semibold bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 border border-slate-200 dark:border-slate-700 transition flex items-center gap-1"
+            >
+              <span id="compactToggleIcon">▲</span>
+              <span class="hidden sm:inline" id="compactToggleText">Настройки</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Сворачиваемый ряд дополнительных настроек -->
+        <div id="extraControlsRow" class="mt-2 pt-2 border-t border-slate-200/80 dark:border-slate-800 flex flex-wrap items-center justify-between gap-2 text-xs">
+
+          <!-- Левая часть: Корректировка времени + Автопрокрутка + Скорость + Линия -->
+          <div class="flex items-center gap-1.5 flex-wrap">
+            <!-- -1м / +1м -->
+            <div class="flex items-center rounded-lg overflow-hidden border border-slate-200 dark:border-slate-700 bg-slate-100 dark:bg-slate-800">
+              <button id="minusMinBtn" type="button" title="Убавить 1 минуту" class="px-2.5 py-1.5 font-mono font-bold text-slate-700 dark:text-slate-200 hover:bg-slate-200 dark:hover:bg-slate-700 active:scale-95 transition">-1м</button>
+              <div class="w-px h-4 bg-slate-300 dark:bg-slate-600"></div>
+              <button id="plusMinBtn" type="button" title="Добавить 1 минуту" class="px-2.5 py-1.5 font-mono font-bold text-slate-700 dark:text-slate-200 hover:bg-slate-200 dark:hover:bg-slate-700 active:scale-95 transition">+1м</button>
+            </div>
+
+            <!-- Сброс -->
+            <button
+              id="resetBtn"
+              type="button"
+              title="Сбросить таймер (2 нажатия)"
+              class="px-2.5 py-1.5 rounded-lg font-semibold bg-slate-200/80 dark:bg-slate-800 hover:bg-rose-100 hover:text-rose-700 dark:hover:bg-rose-950 dark:hover:text-rose-300 text-slate-700 dark:text-slate-300 border border-slate-200 dark:border-slate-700 active:scale-95 transition"
+            >
+              Сброс
+            </button>
+
+            <!-- Автопрокрутка -->
+            <button
+              id="autoScrollToggleBtn"
+              type="button"
+              class="px-2.5 py-1.5 rounded-lg font-semibold flex items-center gap-1 bg-blue-600 hover:bg-blue-700 text-white shadow-sm transition active:scale-95"
+            >
+              <span>📜</span>
+              <span id="autoScrollLabel">Автопрокрутка: ВКЛ</span>
+            </button>
+
+            <!-- Скорость 0.6x – 1.6x -->
+            <div class="flex items-center rounded-lg overflow-hidden border border-slate-200 dark:border-slate-700 bg-slate-100 dark:bg-slate-800" title="Темп автопрокрутки">
+              <button id="speedDecBtn" type="button" class="px-2.5 py-1.5 font-bold text-slate-700 dark:text-slate-200 hover:bg-slate-200 dark:hover:bg-slate-700 transition">−</button>
+              <span id="speedValueLabel" class="px-2 py-1.5 font-mono font-bold text-slate-800 dark:text-slate-100 select-none">1.0x</span>
+              <button id="speedIncBtn" type="button" class="px-2.5 py-1.5 font-bold text-slate-700 dark:text-slate-200 hover:bg-slate-200 dark:hover:bg-slate-700 transition">+</button>
+            </div>
+
+            <!-- Линия чтения -->
+            <button
+              id="guideToggleBtn"
+              type="button"
+              class="px-2.5 py-1.5 rounded-lg font-medium bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-slate-700 border border-slate-200 dark:border-slate-700 transition"
+            >
+              <span id="guideToggleLabel">Линия: ВКЛ</span>
+            </button>
+          </div>
+
+          <!-- Правая часть: Шрифт + Тема + Скачать index.html -->
+          <div class="flex items-center gap-1.5 flex-wrap">
+            <div class="flex items-center rounded-lg overflow-hidden border border-slate-200 dark:border-slate-700 bg-slate-100 dark:bg-slate-800">
+              <button id="fontDecBtn" type="button" title="Уменьшить шрифт" class="px-2.5 py-1.5 font-bold text-slate-700 dark:text-slate-200 hover:bg-slate-200 dark:hover:bg-slate-700 transition">A−</button>
+              <div class="w-px h-4 bg-slate-300 dark:bg-slate-600"></div>
+              <button id="fontIncBtn" type="button" title="Увеличить шрифт" class="px-2.5 py-1.5 font-bold text-slate-700 dark:text-slate-200 hover:bg-slate-200 dark:hover:bg-slate-700 transition">A+</button>
+            </div>
+
+            <button
+              id="themeToggleBtn"
+              type="button"
+              title="Светлая / Тёмная тема"
+              class="px-2.5 py-1.5 rounded-lg bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 border border-slate-200 dark:border-slate-700 transition"
+            >
+              <span id="themeIcon">🌙</span>
+            </button>
+
+            <button
+              id="downloadBtn"
+              type="button"
+              title="Скачать автономный файл index.html"
+              class="px-2.5 py-1.5 rounded-lg font-semibold bg-blue-50 dark:bg-blue-950/60 text-blue-700 dark:text-blue-300 hover:bg-blue-100 dark:hover:bg-blue-900/60 border border-blue-200 dark:border-blue-800 transition flex items-center gap-1"
+            >
+              <span>⬇</span>
+              <span>Скачать index.html</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- ==================== ЦВЕТНАЯ ШКАЛА ВРЕМЕНИ (ВСЕГДА ВИДНА) ==================== -->
+        <div class="mt-2 select-none">
+          <div class="relative h-8 w-full rounded-xl overflow-hidden flex bg-slate-200 dark:bg-slate-800 shadow-inner" id="timelineBar">
+            <!-- Вступление: 3 мин (10%) — #3b82f6 -->
+            <button
+              type="button"
+              data-index="0"
+              class="timeline-segment relative h-full flex items-center justify-center text-[10px] sm:text-xs font-bold text-white transition-all duration-200 hover:brightness-110 focus:outline-none border-r border-white/30"
+              style="width: 10%; background-color: #3b82f6;"
+              title="Вступление (0:00 – 3:00)"
+            >
+              <span class="truncate px-1">Вступ. 3м</span>
+            </button>
+
+            <!-- Часть 1: 12 мин (40%) — #10b981 -->
+            <button
+              type="button"
+              data-index="1"
+              class="timeline-segment relative h-full flex items-center justify-center text-[10px] sm:text-xs font-bold text-white transition-all duration-200 hover:brightness-110 focus:outline-none border-r border-white/30"
+              style="width: 40%; background-color: #10b981;"
+              title="Часть 1 (3:00 – 15:00)"
+            >
+              <span class="truncate px-1">Часть 1 • 12м</span>
+            </button>
+
+            <!-- Часть 2: 10 мин (33.33%) — #f59e0b -->
+            <button
+              type="button"
+              data-index="2"
+              class="timeline-segment relative h-full flex items-center justify-center text-[10px] sm:text-xs font-bold text-white transition-all duration-200 hover:brightness-110 focus:outline-none border-r border-white/30"
+              style="width: 33.3333%; background-color: #f59e0b;"
+              title="Часть 2 (15:00 – 25:00)"
+            >
+              <span class="truncate px-1">Часть 2 • 10м</span>
+            </button>
+
+            <!-- Заключение: 5 мин (16.67%) — #8b5cf6 -->
+            <button
+              type="button"
+              data-index="3"
+              class="timeline-segment relative h-full flex items-center justify-center text-[10px] sm:text-xs font-bold text-white transition-all duration-200 hover:brightness-110 focus:outline-none"
+              style="width: 16.6667%; background-color: #8b5cf6;"
+              title="Заключение (25:00 – 30:00)"
+            >
+              <span class="truncate px-1">Закл. 5м</span>
+            </button>
+
+            <!-- Пройденное время -->
+            <div
+              id="progressOverlay"
+              class="pointer-events-none absolute top-0 left-0 h-full bg-slate-950/35"
+              style="width: 0%;"
+            ></div>
+
+            <!-- Бегунок текущего времени -->
+            <div
+              id="playhead"
+              class="pointer-events-none absolute top-0 h-full w-1 bg-white shadow-[0_0_8px_rgba(0,0,0,0.85)] z-20"
+              style="left: 0%;"
+            ></div>
+          </div>
+
+          <div class="relative h-4 mt-1 text-[10px] sm:text-[11px] font-mono font-semibold text-slate-500 dark:text-slate-400">
+            <span class="absolute left-0">0:00</span>
+            <span class="absolute -translate-x-1/2" style="left: 10%;">3:00</span>
+            <span class="absolute -translate-x-1/2" style="left: 50%;">15:00</span>
+            <span class="absolute -translate-x-1/2" style="left: 83.33%;">25:00</span>
+            <span class="absolute right-0">30:00</span>
+          </div>
+        </div>
+
+      </div>
+    </header>
+
+    <!-- ==================== ОБЛАСТЬ ПРОКРУТКИ ТЕКСТА + ЛИНИЯ ЧТЕНИЯ ==================== -->
+    <div class="scroller-wrapper">
+
+      <!-- Направляющая линия чтения поверх #speech-scroller -->
+      <div id="readingGuide" aria-hidden="true">
+        <div class="max-w-[860px] mx-auto px-3 flex items-center gap-2">
+          <span class="text-[10px] font-mono font-bold uppercase tracking-wider px-2 py-0.5 rounded bg-blue-500/15 text-blue-700 dark:text-blue-300 backdrop-blur-[1px]">
+            ▶ Читаем здесь
+          </span>
+          <div class="guide-line flex-1"></div>
+        </div>
+      </div>
+
+      <!-- СКРОЛЛЕР РЕЧИ (ЕДИНСТВЕННЫЙ ПРОКРУЧИВАЕМЫЙ БЛОК) -->
+      <main id="speech-scroller">
+        <div class="max-w-[820px] mx-auto px-4 sm:px-6 pt-5 pb-64">
+
+          <!-- Заголовок речи -->
+          <div class="mb-7 p-5 sm:p-6 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-sm">
+            <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full text-xs font-bold bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 mb-2.5">
+              <span>🎵</span>
+              <span>ПЕСНЯ 127: «Каким человеком мне следует быть?»</span>
+            </div>
+            <h1 class="text-2xl sm:text-3xl font-extrabold tracking-tight text-slate-900 dark:text-white leading-tight">
+              № 14. ИЕГОВУ ПРОСЛАВЛЯЕТ ЧИСТЫЙ НАРОД
+            </h1>
+            <p class="mt-2 text-xs sm:text-sm text-slate-500 dark:text-slate-400">
+              Публичная речь • 30 минут • Нажмите «Старт» для запуска таймера и автопрокрутки
+            </p>
+          </div>
+
+          <div class="speech-body space-y-8">
+
+            <!-- ============================================================ -->
+            <!-- РАЗДЕЛ 1 (id="sec-0", 0–180 сек, синий #3b82f6)               -->
+            <!-- ============================================================ -->
+            <section id="sec-0" data-part="0" class="rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 border-l-[6px] shadow-sm p-5 sm:p-7" style="border-left-color: #3b82f6;">
+              <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+                <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-mono font-bold text-white" style="background-color: #3b82f6;">
+                  3 мин. | 0:00 – 3:00
+                </span>
+                <span class="part-now-badge hidden now-badge px-3 py-1 rounded-full text-xs font-extrabold tracking-wide uppercase text-white shadow-sm" style="background-color: #3b82f6;">
+                  ● ПО ВРЕМЕНИ СЕЙЧАС
+                </span>
+              </div>
+
+              <h2 class="text-xl sm:text-2xl font-extrabold text-blue-600 dark:text-blue-400 leading-snug mb-3">
+                ВСТУПЛЕНИЕ: МЫ ДОЛЖНЫ БЫТЬ СВЯТЫ, ПОТОМУ ЧТО ИЕГОВА СВЯТ
+              </h2>
+
+              <div class="mb-5 px-4 py-2.5 rounded-xl bg-blue-50 dark:bg-blue-950/40 border border-blue-200/80 dark:border-blue-800/60 text-sm sm:text-base font-medium text-blue-900 dark:text-blue-200 flex items-center gap-2">
+                <span class="text-lg">🎁</span>
+                <span><strong>Образ:</strong> выбор подарка по вкусу того, кого мы любим</span>
+              </div>
+
+              <p><span class="stage-note">(Выйти на сцену, улыбнуться залу, выдержать паузу 2–3 секунды)</span></p>
+
+              <p>Дорогие братья, сёстры и гости, вам нравится получать подарки? <span class="stage-note">(Пауза)</span> Наверняка каждый ответит «да». Мы радуемся, когда нам дарят что-то от сердца, и сами стараемся выбирать лучшее для тех, кого любим. Но прежде чем подготовить подарок для близкого человека, мы всегда задаёмся вопросом: а что ему по-настоящему нравится?</p>
+
+              <p>Знаете ли вы, что у каждого из нас есть уникальная возможность — ежедневно преподносить подарок самой великой Личности во Вселенной? Наша жизнь, наше служение и наша преданность — это наш подарок Иегове. Наш Небесный Отец всегда поступает с людьми справедливо и с любовью заботится о нашем благополучии. Служить такому Богу — огромная честь.</p>
+
+              <p>Но каким должен быть наш подарок, чтобы он действительно радовал Иегову? Обратимся к Библии и <strong>зачитаем 1 Петра 1:15, 16</strong> <span class="stage-note">(дать залу открыть Библию)</span>:</p>
+
+              <div class="my-5 p-4 sm:p-5 rounded-xl bg-blue-50/90 dark:bg-blue-950/60 border-2 border-blue-500/70 dark:border-blue-400/60 shadow-sm">
+                <div class="flex items-center justify-between gap-2 mb-2">
+                  <span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-md text-xs font-extrabold uppercase tracking-wider bg-blue-600 text-white">
+                    📖 ЗАЧИТАТЬ
+                  </span>
+                  <span class="text-sm font-bold text-blue-800 dark:text-blue-300">1 Петра 1:15, 16</span>
+                </div>
+                <blockquote class="font-medium text-slate-900 dark:text-white italic">
+                  «Но будьте святы во всех своих поступках, как свят тот, кто вас призвал, ведь написано: „Будьте святы, потому что я свят“».
+                </blockquote>
+              </div>
+
+              <p>Святость — одно из главных качеств Иеговы. А в Библии святость неразрывно связана с чистотой. В <strong>Левит 10:10</strong> Иегова прямо велит своему народу «отличать святое от несвятого и нечистое от чистого». Почему это так важно? Потому что, если человек утверждает, что служит Иегове, но при этом не придерживается его норм чистоты, он не прославляет Бога, а бесчестит его.</p>
+
+              <p>Сегодня этот мир пытается навязать нам собственные, заниженные стандарты. Но Библия показывает, что служители Иеговы должны хранить чистоту в четырёх важных областях: <strong>духовной</strong> (1 Кор. 10:21), <strong>нравственной</strong> (Эф. 5:5), в <strong>чистоте мыслей</strong> (Фп. 4:8) и, конечно, в <strong>физической чистоте</strong>.</p>
+
+              <p>Давайте вместе посмотрим, как подготовить для нашего святого Отца такой подарок — и снаружи, и внутри, — который будет по-настоящему его прославлять.</p>
+            </section>
+
+            <!-- ============================================================ -->
+            <!-- РАЗДЕЛ 2 (id="sec-1", 180–900 сек, зелёный #10b981)           -->
+            <!-- ============================================================ -->
+            <section id="sec-1" data-part="1" class="rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 border-l-[6px] shadow-sm p-5 sm:p-7" style="border-left-color: #10b981;">
+              <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+                <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-mono font-bold text-white" style="background-color: #10b981;">
+                  12 мин. | 3:00 – 15:00
+                </span>
+                <span class="part-now-badge hidden now-badge px-3 py-1 rounded-full text-xs font-extrabold tracking-wide uppercase text-white shadow-sm" style="background-color: #10b981;">
+                  ● ПО ВРЕМЕНИ СЕЙЧАС
+                </span>
+              </div>
+
+              <h2 class="text-xl sm:text-2xl font-extrabold text-emerald-700 dark:text-emerald-400 leading-snug mb-3">
+                ЧАСТЬ 1: МЫ ДОЛЖНЫ БЫТЬ ЧИСТЫМИ И ОПРЯТНЫМИ
+              </h2>
+
+              <div class="mb-6 px-4 py-2.5 rounded-xl bg-emerald-50 dark:bg-emerald-950/40 border border-emerald-200/80 dark:border-emerald-800/60 text-sm sm:text-base font-medium text-emerald-900 dark:text-emerald-200 flex items-center gap-2">
+                <span class="text-lg">🎁</span>
+                <span><strong>Образ:</strong> чистая и аккуратная «упаковка» подарка</span>
+              </div>
+
+              <div class="flex flex-wrap items-center gap-2.5 mt-5 mb-3">
+                <span class="px-2.5 py-0.5 rounded-lg font-mono text-xs font-bold bg-emerald-100 dark:bg-emerald-900/60 text-emerald-800 dark:text-emerald-300 border border-emerald-200 dark:border-emerald-800">3:00 – 5:30</span>
+                <h3 class="text-lg sm:text-xl font-bold text-emerald-800 dark:text-emerald-300">1. Чистота в древнем Израиле</h3>
+              </div>
+
+              <p>Когда мы готовим подарок для дорогого человека, мы обязательно заботимся об <strong>упаковке</strong>. Представьте, что коробка грязная, в пятнах — даже самое ценное содержимое сразу потеряет часть своей красоты, а первое впечатление будет испорчено. Наша внешняя чистота и опрятность — это своего рода «упаковка» нашего подарка Богу, которая видна всем окружающим.</p>
+
+              <p>Некоторые думают, что правила гигиены — изобретение современности. Но ещё тысячи лет назад Иегова требовал от своего народа физической чистоты. Перед встречей с Богом у горы Синай израильтяне должны были выстирать одежду (<strong>Исх. 19:10, 11</strong>). Священникам повелевалось тщательно мыть руки и ноги перед каждым служением у шатра собрания (<strong>Исх. 29:4; 30:18, 19</strong>).</p>
+
+              <p>А вспомните закон из <strong>Второзакония 23:12–14</strong>. В огромном лагере в пустыне, где жили миллионы людей, Иегова повелел выходить за пределы лагеря, чтобы справлять нужду, и обязательно закапывать отходы лопаткой. Представьте, какая для этого требовалась дисциплина! Хотел ли Бог просто усложнить израильтянам жизнь? Вовсе нет. Эти законы отражали две вещи: святость Иеговы — ведь он «ходил посреди лагеря» — и его глубокую заботу о благополучии народа, защищая людей от болезней и эпидемий. Как точно заметил псалмопевец в <strong>Псалме 33:12</strong>: «Счастлив народ, чей Бог — Иегова».</p>
+
+              <div class="flex flex-wrap items-center gap-2.5 mt-7 mb-3 pt-4 border-t border-slate-100 dark:border-slate-800">
+                <span class="px-2.5 py-0.5 rounded-lg font-mono text-xs font-bold bg-emerald-100 dark:bg-emerald-900/60 text-emerald-800 dark:text-emerald-300 border border-emerald-200 dark:border-emerald-800">5:30 – 8:00</span>
+                <h3 class="text-lg sm:text-xl font-bold text-emerald-800 dark:text-emerald-300">2. Не просто отсутствие грязи, а порядок</h3>
+              </div>
+
+              <p>Сегодня мы не находимся под Моисеевым законом, но Иегова не изменился. Он по-прежнему ожидает, что его служители будут следить за чистотой своего тела и одежды — и не только!</p>
+
+              <p>Представьте, что вы взяли абсолютно чистую обёрточную бумагу, но завернули подарок в спешке и небрежно: бумага помята, углы торчат в разные стороны, лента завязана криво. Грязи вроде бы нет, но нет и порядка. Захочется ли нам дарить такой подарок Иегове? Посмотрим, что говорит об этом Библия. <strong>Зачитаем 1 Коринфянам 14:33, 40</strong> <span class="stage-note">(пауза, дать открыть)</span>:</p>
+
+              <div class="my-5 p-4 sm:p-5 rounded-xl bg-emerald-50/90 dark:bg-emerald-950/60 border-2 border-emerald-500/70 dark:border-emerald-400/60 shadow-sm">
+                <div class="flex items-center justify-between gap-2 mb-2">
+                  <span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-md text-xs font-extrabold uppercase tracking-wider bg-emerald-600 text-white">
+                    📖 ЗАЧИТАТЬ
+                  </span>
+                  <span class="text-sm font-bold text-emerald-800 dark:text-emerald-300">1 Коринфянам 14:33, 40</span>
+                </div>
+                <blockquote class="font-medium text-slate-900 dark:text-white italic">
+                  «Ведь Бог — Бог не беспорядка, а мира. Как принято во всех собраниях у святых... Только пусть всё проходит пристойно и организованно».
+                </blockquote>
+              </div>
+
+              <p>Иегова — Бог порядка. И наша опрятность важна ещё и потому, что мы носим его имя — это как наша семейная фамилия. Представьте ребёнка, который играет на улице. Если он чистый и аккуратный, это делает честь его родителям. А если он постоянно грязный и в рваной одежде, соседи невольно подумают: «Куда же смотрят родители?» Мы как дети нашего Небесного Отца хотим, чтобы наш внешний вид приносил честь его имени.</p>
+
+              <div class="flex flex-wrap items-center gap-2.5 mt-7 mb-3 pt-4 border-t border-slate-100 dark:border-slate-800">
+                <span class="px-2.5 py-0.5 rounded-lg font-mono text-xs font-bold bg-emerald-100 dark:bg-emerald-900/60 text-emerald-800 dark:text-emerald-300 border border-emerald-200 dark:border-emerald-800">8:00 – 11:00</span>
+                <h3 class="text-lg sm:text-xl font-bold text-emerald-800 dark:text-emerald-300">3. Чистота дома, автомобиля и окружающей среды</h3>
+              </div>
+
+              <p>Конечно, наша «упаковка» не ограничивается тем, как мы выглядим на встречах собрания. Порядок должен быть виден во всех сферах нашей жизни:</p>
+
+              <ul class="list-disc pl-6 space-y-2.5 my-4 marker:text-emerald-600 dark:marker:text-emerald-400">
+                <li><strong>Наш дом и двор.</strong> Необязательно жить в роскоши, чтобы в доме было чисто и уютно. Аккуратное жильё — это безмолвное свидетельство для соседей.</li>
+                <li><strong>Наш автомобиль</strong> — как снаружи, так и внутри. Особенно если мы используем его в проповедническом служении. Согласимся, поддерживать машину в идеальном состоянии непросто, особенно когда в семье маленькие дети. Но когда машина ухожена, она тоже «проповедует» вместо нас.</li>
+                <li><strong>Окружающая среда и отходы.</strong> Наша планета Земля — это прекрасный подарок самого Творца, и мы проявляем уважение к нему, когда бережём местность, в которой живём. Даже такие будничные дела, как правильная сортировка мусора и аккуратное отношение к контейнерам во дворе, на виду у соседей показывают, что Свидетели Иеговы — люди порядка.</li>
+                <li><strong>Зал Царства.</strong> Это центр чистого поклонения в нашей местности. Регулярное участие в его уборке — не просто обязанность по графику, а часть нашего священного служения и красивая деталь нашего подарка Иегове.</li>
+              </ul>
+
+              <div class="flex flex-wrap items-center gap-2.5 mt-7 mb-3 pt-4 border-t border-slate-100 dark:border-slate-800">
+                <span class="px-2.5 py-0.5 rounded-lg font-mono text-xs font-bold bg-emerald-100 dark:bg-emerald-900/60 text-emerald-800 dark:text-emerald-300 border border-emerald-200 dark:border-emerald-800">11:00 – 15:00</span>
+                <h3 class="text-lg sm:text-xl font-bold text-emerald-800 dark:text-emerald-300">4. Одежда, здравомыслие и любовь к ближнему</h3>
+              </div>
+
+              <p>Наконец, наша одежда отражает наш настрой ума. Идя на собеседование к работодателю или на важную встречу, мы не наденем первую попавшуюся помятую футболку — мы подберём достойный вид. Тем более Иегова заслуживает нашего уважения. В <strong>Римлянам 12:1, 2</strong> Библия призывает нас не перенимать образ мыслей этого мира — поэтому мы избегаем неряшливой, вызывающей или экстравагантной одежды, которая отражает дух этой системы вещей.</p>
+
+              <p>В <strong>1 Тимофею 2:9, 10</strong> записан принцип на все случаи жизни: украшать себя «опрятной одеждой, со скромностью и здравомыслием». Причём это здравомыслие должно быть видно не только в Зале Царства, но и в магазине, в поездке и во время отдыха.</p>
+
+              <p>А что, если какой-то стиль одежды формально не нарушает библейских законов, но в нашей местности может смутить других или стать камнем преткновения? В таком случае мы готовы пожертвовать личными предпочтениями. Как напоминал апостол Павел в <strong>Римлянам 15:2, 3</strong>: «Пусть каждый из нас угождает ближнему ему во благо, для его укрепления. Ведь и Христос не себе угождал». Уступить ради другого — не слабость, а зрелость и любовь.</p>
+
+              <p>И какой результат приносит вся эта забота о чистоте и порядке? Иисус объяснил в <strong>Матфея 5:16</strong>: «Пусть ваш свет светит перед людьми, чтобы они видели ваши добрые дела и прославляли вашего Отца». Когда люди видят нашу опрятность и порядок, у них складывается хорошее мнение и о самой вести о Царстве, и о Боге Иегове.</p>
+
+              <p>Итак, о красивой и чистой «упаковке» мы позаботились. Но достаточно ли этого?</p>
+            </section>
+
+            <!-- ============================================================ -->
+            <!-- РАЗДЕЛ 3 (id="sec-2", 900–1500 сек, оранжевый #f59e0b)        -->
+            <!-- ============================================================ -->
+            <section id="sec-2" data-part="2" class="rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 border-l-[6px] shadow-sm p-5 sm:p-7" style="border-left-color: #f59e0b;">
+              <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+                <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-mono font-bold text-white" style="background-color: #f59e0b;">
+                  10 мин. | 15:00 – 25:00
+                </span>
+                <span class="part-now-badge hidden now-badge px-3 py-1 rounded-full text-xs font-extrabold tracking-wide uppercase text-white shadow-sm" style="background-color: #f59e0b;">
+                  ● ПО ВРЕМЕНИ СЕЙЧАС
+                </span>
+              </div>
+
+              <h2 class="text-xl sm:text-2xl font-extrabold text-amber-700 dark:text-amber-400 leading-snug mb-3">
+                ЧАСТЬ 2: «ОЧИСТИМ СЕБЯ ОТ ВСЕГО, ЧТО ОСКВЕРНЯЕТ ПЛОТЬ И ДУХ»
+              </h2>
+
+              <div class="mb-6 px-4 py-2.5 rounded-xl bg-amber-50 dark:bg-amber-950/40 border border-amber-200/80 dark:border-amber-800/60 text-sm sm:text-base font-medium text-amber-900 dark:text-amber-200 flex items-center gap-2">
+                <span class="text-lg">🎁</span>
+                <span><strong>Образ:</strong> что лежит внутри подарка — убрать «мусор»</span>
+              </div>
+
+              <div class="flex flex-wrap items-center gap-2.5 mt-5 mb-3">
+                <span class="px-2.5 py-0.5 rounded-lg font-mono text-xs font-bold bg-amber-100 dark:bg-amber-900/60 text-amber-800 dark:text-amber-300 border border-amber-200 dark:border-amber-800">15:00 – 16:30</span>
+                <h3 class="text-lg sm:text-xl font-bold text-amber-800 dark:text-amber-300">1. Признательность за любовь Иеговы</h3>
+              </div>
+
+              <p>Представьте, что вы получили великолепно упакованный подарок. Вы с восторгом снимаете ленту, открываете крышку... а внутри — мусор. Какое разочарование! Иегова смотрит не только на «обёртку» — он видит то, что находится внутри, в нашем сердце и повседневных привычках.</p>
+
+              <p>Причём к внутреннему очищению нас побуждает не страх наказания, а глубокая признательность за любовь Иеговы. В <strong>2 Коринфянам 6:17, 18</strong> он обещает, что примет нас и будет нам Отцом, если мы не будем прикасаться к нечистому. И сразу после этого звучит призыв, который мы сейчас <strong>зачитаем — 2 Коринфянам 7:1</strong> <span class="stage-note">(пауза, дать открыть)</span>:</p>
+
+              <div class="my-5 p-4 sm:p-5 rounded-xl bg-amber-50/90 dark:bg-amber-950/60 border-2 border-amber-500/70 dark:border-amber-400/60 shadow-sm">
+                <div class="flex items-center justify-between gap-2 mb-2">
+                  <span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-md text-xs font-extrabold uppercase tracking-wider bg-amber-600 text-white">
+                    📖 ЗАЧИТАТЬ
+                  </span>
+                  <span class="text-sm font-bold text-amber-800 dark:text-amber-300">2 Коринфянам 7:1</span>
+                </div>
+                <blockquote class="font-medium text-slate-900 dark:text-white italic">
+                  «Итак, дорогие, поскольку нам даны такие обещания, давайте очистим себя от всего, что оскверняет тело и дух, и, испытывая благоговейный страх перед Богом, будем стремиться к ещё большей святости».
+                </blockquote>
+              </div>
+
+              <p>Что же может оказаться тем самым «мусором» внутри нашего подарка, который оскверняет тело и дух?</p>
+
+              <div class="flex flex-wrap items-center gap-2.5 mt-7 mb-3 pt-4 border-t border-slate-100 dark:border-slate-800">
+                <span class="px-2.5 py-0.5 rounded-lg font-mono text-xs font-bold bg-amber-100 dark:bg-amber-900/60 text-amber-800 dark:text-amber-300 border border-amber-200 dark:border-amber-800">16:30 – 19:00</span>
+                <h3 class="text-lg sm:text-xl font-bold text-amber-800 dark:text-amber-300">2. Что оскверняет тело: уважение к дару жизни</h3>
+              </div>
+
+              <p>Во-первых, это пагубные привычки: курение, злоупотребление алкоголем и употребление наркотиков. Почему Иегова осуждает их? В <strong>Псалме 36:9</strong> о нём сказано: «У тебя источник жизни». Сама наша жизнь — это драгоценный подарок от Бога. Представьте, что близкий друг подарил вам красивый автомобиль, а вы стали намеренно царапать его и заливать в бак грязное топливо. Разве это не неуважение к дарителю? Точно так же, разрушая своё тело никотином, наркотиками или пьянством, человек показывает неуважение к Источнику жизни.</p>
+
+              <p>Более того, Иисус назвал самую главную заповедь в <strong>Матфея 22:37</strong>: «Люби твоего Бога Иегову всем сердцем, всей душой и всем разумом». Можно ли служить Богу <em>всей душой и разумом</em>, если человек добровольно порабощает свой мозг химическими стимуляторами? Некоторые говорят, что сигарета или спиртное помогают снять стресс. На деле это ловушка: кратковременный выброс дофамина создаёт лишь иллюзию облегчения, но быстро превращает человека в раба привычки. А злоупотребление алкоголем притупляет совесть и лишает самообладания — именно этим состоянием легко пользуется Сатана, чтобы разрушить нашу репутацию и отношения с Богом.</p>
+
+              <div class="flex flex-wrap items-center gap-2.5 mt-7 mb-3 pt-4 border-t border-slate-100 dark:border-slate-800">
+                <span class="px-2.5 py-0.5 rounded-lg font-mono text-xs font-bold bg-amber-100 dark:bg-amber-900/60 text-amber-800 dark:text-amber-300 border border-amber-200 dark:border-amber-800">19:00 – 21:30</span>
+                <h3 class="text-lg sm:text-xl font-bold text-amber-800 dark:text-amber-300">3. Что оскверняет дух: чистота нашей речи</h3>
+              </div>
+
+              <p>Во-вторых, наш подарок может быть испорчен изнутри тем, что исходит из наших уст. В <strong>Колоссянам 3:8</strong> Библия даёт ясное повеление: «Избавьтесь от всего этого: от ярости, гнева, зла, оскорбительной речи и непристойных разговоров».</p>
+
+              <p>Сегодня бранная речь, пошлые шутки и грубость стали нормой в фильмах, в интернете, в комедийных шоу. Люди смеются над тем, что ещё несколько десятилетий назад считалось постыдным. Но грубые и оскорбительные слова не безобидны — они ранят психику, держат близких в постоянном стрессе и оскверняют наш собственный ум. А бывает и более тонкая «грязь» в речи: сплетни, преувеличения, клевета. Даже греческое слово <em>диа́болос</em> — «Дьявол» — буквально означает «клеветник». Разве мы хотим, чтобы внутри подарка для нашего святого Отца звучало то, что напоминает о его главном враге?</p>
+
+              <div class="flex flex-wrap items-center gap-2.5 mt-7 mb-3 pt-4 border-t border-slate-100 dark:border-slate-800">
+                <span class="px-2.5 py-0.5 rounded-lg font-mono text-xs font-bold bg-amber-100 dark:bg-amber-900/60 text-amber-800 dark:text-amber-300 border border-amber-200 dark:border-amber-800">21:30 – 25:00</span>
+                <h3 class="text-lg sm:text-xl font-bold text-amber-800 dark:text-amber-300">4. Избавиться от плохих привычек возможно!</h3>
+              </div>
+
+              <p>Кто-то может подумать: «Но ведь привычка укоренялась годами! Как выкинуть этот мусор из своей жизни?» Ответ даёт <strong>Филиппийцам 4:13</strong>: «Всё мне под силу благодаря тому, кто меня укрепляет». С помощью Иеговы можно победить даже самые глубоко укоренившиеся пристрастия.</p>
+
+              <p>И в этой борьбе человек не остаётся один. Свидетели Иеговы с готовностью поддерживают и помогают практическими советами из Библии каждому, кто искренне хочет порвать с пагубными привычками. Благодаря такой поддержке тысячи людей смогли полностью очистить свою жизнь.</p>
+
+              <p>Вспомним реальный случай из рубрики <strong>«Библия меняет жизнь»</strong> на сайте jw.org — историю <strong>Антонио Хименеса из Испании</strong>. После армии он пристрастился к тяжёлым наркотикам и алкоголю, сколотил уличную банду и постоянно носил с собой нож или мачете. Из-за проблем с законом отец выгнал его из дома, и пять долгих лет Антонио жил на улице — ночевал в брошенных грузовиках, на скамейках и даже в пещере.</p>
+
+              <p>Однажды он познакомился со Свидетелями Иеговы. Когда Антонио впервые пришёл в Зал Царства, он страшно стеснялся своего грязного, неопрятного вида. Но там он увидел бывшего члена своей же банды — чисто выбритого, в опрятном костюме. Это придало ему сил. Начав изучать Библию и прочитав <strong>2 Коринфянам 7:1</strong>, Антонио понял, что ему нужно очистить свою жизнь, и прямо в тот день выбросил все сигареты в мусорное ведро. Бросить наркотики оказалось гораздо сложнее — пришлось порвать со старой компанией. Но горячие молитвы и искренняя поддержка новых друзей в собрании помогли ему победить. Сегодня вместо мачете Антонио держит в руках Библию. Истина буквально спасла ему жизнь: больше тридцати его прежних знакомых умерли молодыми от наркотиков.</p>
+
+              <p>Выбросив из своего «подарка» всё нечистое, мы не оставляем сердце пустым — мы наполняем его тем, что по-настоящему радует Отца: чистой, созидающей речью, добротой и любовью.</p>
+            </section>
+
+            <!-- ============================================================ -->
+            <!-- РАЗДЕЛ 4 (id="sec-3", 1500–1800 сек, фиолетовый #8b5cf6)      -->
+            <!-- ============================================================ -->
+            <section id="sec-3" data-part="3" class="rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 border-l-[6px] shadow-sm p-5 sm:p-7" style="border-left-color: #8b5cf6;">
+              <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+                <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-mono font-bold text-white" style="background-color: #8b5cf6;">
+                  5 мин. | 25:00 – 30:00
+                </span>
+                <span class="part-now-badge hidden now-badge px-3 py-1 rounded-full text-xs font-extrabold tracking-wide uppercase text-white shadow-sm" style="background-color: #8b5cf6;">
+                  ● ПО ВРЕМЕНИ СЕЙЧАС
+                </span>
+              </div>
+
+              <h2 class="text-xl sm:text-2xl font-extrabold text-violet-700 dark:text-violet-400 leading-snug mb-3">
+                ЗАКЛЮЧЕНИЕ: БУДЬТЕ ЧИСТЫМИ В ГЛАЗАХ БОГА
+              </h2>
+
+              <div class="mb-6 px-4 py-2.5 rounded-xl bg-violet-50 dark:bg-violet-950/40 border border-violet-200/80 dark:border-violet-800/60 text-sm sm:text-base font-medium text-violet-900 dark:text-violet-200 flex items-center gap-2">
+                <span class="text-lg">🎁</span>
+                <span><strong>Образ:</strong> как уберечь подарок от пятен и принести его Богу с радостью</span>
+              </div>
+
+              <div class="flex flex-wrap items-center gap-2.5 mt-5 mb-3">
+                <span class="px-2.5 py-0.5 rounded-lg font-mono text-xs font-bold bg-violet-100 dark:bg-violet-900/60 text-violet-800 dark:text-violet-300 border border-violet-200 dark:border-violet-800">25:00 – 26:15</span>
+                <h3 class="text-lg sm:text-xl font-bold text-violet-800 dark:text-violet-300">1. Регулярная самопроверка</h3>
+              </div>
+
+              <p>Итак, мы подготовили красивую «упаковку» и очистили «содержимое» нашего подарка. Но как сохранить его чистым день за днём в этом несовершенном мире?</p>
+
+              <p>Во-первых, необходимо <strong>регулярно проводить самопроверку</strong> (<strong>2 Кор. 13:5</strong>) — заглядывать внутрь своего сердца, чтобы вовремя заметить, не начал ли мир Сатаны оставлять на нас следы. В <strong>Иакова 1:23–25</strong> Божье Слово сравнивается с зеркалом. Если человек взглянул в зеркало, увидел пятно на лице, но отвернулся и пошёл дальше, ничего не поправив, — какой смысл был смотреться? Так и мы: читая Библию и приходя на встречи, будем сразу исправлять всё, что замечаем в себе.</p>
+
+              <div class="flex flex-wrap items-center gap-2.5 mt-7 mb-3 pt-4 border-t border-slate-100 dark:border-slate-800">
+                <span class="px-2.5 py-0.5 rounded-lg font-mono text-xs font-bold bg-violet-100 dark:bg-violet-900/60 text-violet-800 dark:text-violet-300 border border-violet-200 dark:border-violet-800">26:15 – 27:45</span>
+                <h3 class="text-lg sm:text-xl font-bold text-violet-800 dark:text-violet-300">2. Мудрый выбор окружения</h3>
+              </div>
+
+              <p>Во-вторых, <strong>тщательно выбирайте друзей</strong> и окружение. В <strong>1 Коринфянам 15:33</strong> записано серьёзное предостережение: «Плохое общение портит полезные привычки».</p>
+
+              <p>Представьте весной поле цветущего рапса. Издалека это потрясающее ярко-жёлтое море — красиво и кажется совершенно безобидным. Но стоит сделать всего несколько шагов внутрь поля, и ваша одежда мгновенно покроется едкой жёлтой пыльцой, которая въедается в ткань так глубоко, что вещь порой приходится просто выбросить. Точно так же действует близкое общение с этим миром — и не только с людьми, которые не любят Иегову, но и с той «пыльцой», которая может залетать к нам домой через экран смартфона, фильмы или музыку с нечистым смыслом. Давайте окружать себя друзьями, которые помогут нам сохранять наш подарок Иегове незапятнанным.</p>
+
+              <div class="flex flex-wrap items-center gap-2.5 mt-7 mb-3 pt-4 border-t border-slate-100 dark:border-slate-800">
+                <span class="px-2.5 py-0.5 rounded-lg font-mono text-xs font-bold bg-violet-100 dark:bg-violet-900/60 text-violet-800 dark:text-violet-300 border border-violet-200 dark:border-violet-800">27:45 – 28:45</span>
+                <h3 class="text-lg sm:text-xl font-bold text-violet-800 dark:text-violet-300">3. Если вы оступились — не опускайте руки</h3>
+              </div>
+
+              <p>В-третьих, что делать, если мы всё-таки оступились и на нашей «одежде» появилось пятно? Не теряйте решимости оставаться чистыми в глазах Иеговы! Если вы испачкали любимую вещь, вы не выбрасываете её в отчаянии — вы сразу стараетесь её отстирать. Иегова с любовью позаботился о том, чтобы мы могли очиститься. В <strong>1 Иоанна 2:1</strong> сказано: «Если же кто-то совершит грех, у нас есть помощник, который рядом с Отцом, — Иисус Христос, праведник». Искренне просите Иегову в молитве о помощи и прощении на основании выкупа — и он обязательно поддержит вас.</p>
+
+              <div class="flex flex-wrap items-center gap-2.5 mt-7 mb-3 pt-4 border-t border-slate-100 dark:border-slate-800">
+                <span class="px-2.5 py-0.5 rounded-lg font-mono text-xs font-bold bg-violet-100 dark:bg-violet-900/60 text-violet-800 dark:text-violet-300 border border-violet-200 dark:border-violet-800">28:45 – 30:00</span>
+                <h3 class="text-lg sm:text-xl font-bold text-violet-800 dark:text-violet-300">4. Одобрение Бога и благословения</h3>
+              </div>
+
+              <p>И наконец, помните, ради чего мы прилагаем все эти усилия. В <strong>2 Петра 3:13, 14</strong> апостол обращает наш взгляд вперёд: «По его обещанию мы ожидаем новых небес и новой земли, на которых будет обитать праведность. Поэтому, дорогие, ожидая этого, делайте всё возможное, чтобы в итоге он нашёл вас незапятнанными, непорочными и в мире».</p>
+
+              <p>Совсем скоро Иегова полностью очистит эту землю от всего зла и нечистоты. Прилагая все усилия уже сегодня, чтобы угождать нашему святому Богу, мы уже сейчас обретаем его одобрение, мир в сердце и уверенную надежду на вечные благословения в его новом мире.</p>
+
+              <p><span class="stage-note">(Смотреть в зал, говорить тепло и вдохновляюще)</span></p>
+
+              <p>Дорогие братья и сёстры! Пусть вся наша жизнь будет подарком, который Иегова примет с радостью. Пусть наша «упаковка» — чистота и порядок в делах — привлекает людей к истине, а наше «содержимое» — чистое сердце, наполненное любовью и добротой — каждый день прославляет нашего святого Бога, Иегову!</p>
+
+              <p class="font-bold text-violet-800 dark:text-violet-300 pt-2">Благодарю за внимание.</p>
+            </section>
+
+          </div>
+        </div>
+      </main>
+    </div>
+  </div>
+
+  <!-- ==================== СКРИПТ ТАЙМЕРА, ШКАЛЫ И ТЕЛЕСУФЛЁРА ==================== -->
+  <script>
+    (function () {
+      const TOTAL_SECONDS = 30 * 60; // 1800 секунд
+
+      const PARTS = [
+        { id: 'sec-0', name: 'Вступление', start: 0,    end: 180,  color: '#3b82f6' },
+        { id: 'sec-1', name: 'Часть 1',    start: 180,  end: 900,  color: '#10b981' },
+        { id: 'sec-2', name: 'Часть 2',    start: 900,  end: 1500, color: '#f59e0b' },
+        { id: 'sec-3', name: 'Заключение', start: 1500, end: 1800, color: '#8b5cf6' },
+      ];
+
+      // Главный скроллер (вся прокрутка идёт строго через него!)
+      const scroller = document.getElementById('speech-scroller');
+
+      // Состояние таймера
+      let elapsedSeconds = 0;
+      let isRunning = false;
+      let timerInterval = null;
+      let displayMode = 'elapsed'; // 'elapsed' | 'remaining'
+      let resetConfirmPending = false;
+      let resetConfirmTimeout = null;
+      let wakeLock = null;
+
+      // Состояние автопрокрутки и UI
+      const AUTOSCROLL_ENABLED_KEY = 'rech14_autoscroll_enabled';
+      const AUTOSCROLL_SPEED_KEY   = 'rech14_autoscroll_speed';
+      const GUIDE_ENABLED_KEY      = 'rech14_guide_enabled';
+      const COMPACT_HEADER_KEY     = 'rech14_compact_header';
+
+      let autoScrollEnabled = localStorage.getItem(AUTOSCROLL_ENABLED_KEY) !== 'false';
+      let speedMultiplier = parseFloat(localStorage.getItem(AUTOSCROLL_SPEED_KEY)) || 1.0;
+      let guideEnabled = localStorage.getItem(GUIDE_ENABLED_KEY) !== 'false';
+      let isCompactHeader = localStorage.getItem(COMPACT_HEADER_KEY) === 'true';
+
+      let rafId = null;
+      let lastFrameTime = null;
+      let manualPauseUntil = 0;
+      let isProgrammaticScroll = false;
+      let pixelCarry = 0; // Накопитель дробных пикселей для iPad Safari
+
+      // DOM-элементы
+      const timerDisplayBtn = document.getElementById('timerDisplayBtn');
+      const timerMain = document.getElementById('timerMain');
+      const timerSub = document.getElementById('timerSub');
+      const currentPartBadge = document.getElementById('currentPartBadge');
+      const currentPartName = document.getElementById('currentPartName');
+      const currentPartLeft = document.getElementById('currentPartLeft');
+      const startPauseBtn = document.getElementById('startPauseBtn');
+      const startPauseIcon = document.getElementById('startPauseIcon');
+      const startPauseLabel = document.getElementById('startPauseLabel');
+      const minusMinBtn = document.getElementById('minusMinBtn');
+      const plusMinBtn = document.getElementById('plusMinBtn');
+      const resetBtn = document.getElementById('resetBtn');
+      const progressOverlay = document.getElementById('progressOverlay');
+      const playhead = document.getElementById('playhead');
+      const segments = document.querySelectorAll('.timeline-segment');
+      const sections = document.querySelectorAll('section[data-part]');
+      const fontDecBtn = document.getElementById('fontDecBtn');
+      const fontIncBtn = document.getElementById('fontIncBtn');
+      const themeToggleBtn = document.getElementById('themeToggleBtn');
+      const themeIcon = document.getElementById('themeIcon');
+      const downloadBtn = document.getElementById('downloadBtn');
+
+      const compactToggleBtn = document.getElementById('compactToggleBtn');
+      const compactToggleIcon = document.getElementById('compactToggleIcon');
+      const extraControlsRow = document.getElementById('extraControlsRow');
+
+      const autoScrollToggleBtn = document.getElementById('autoScrollToggleBtn');
+      const autoScrollLabel = document.getElementById('autoScrollLabel');
+      const speedDecBtn = document.getElementById('speedDecBtn');
+      const speedIncBtn = document.getElementById('speedIncBtn');
+      const speedValueLabel = document.getElementById('speedValueLabel');
+      const guideToggleBtn = document.getElementById('guideToggleBtn');
+      const guideToggleLabel = document.getElementById('guideToggleLabel');
+      const readingGuide = document.getElementById('readingGuide');
+      const scrollStatusBadge = document.getElementById('scrollStatusBadge');
+
+      function formatTime(sec) {
+        const abs = Math.abs(Math.floor(sec));
+        const m = Math.floor(abs / 60);
+        const s = abs % 60;
+        return `${String(m).padStart(2, '0')}:${String(s).padStart(2, '0')}`;
+      }
+
+      function getCurrentPartIndex(sec) {
+        for (let i = 0; i < PARTS.length; i++) {
+          if (sec < PARTS[i].end) return i;
+        }
+        return PARTS.length - 1;
+      }
+
+      // Точная позиция элемента внутри контента #speech-scroller
+      function getElementTopInScroller(el) {
+        const elRect = el.getBoundingClientRect();
+        const scrollerRect = scroller.getBoundingClientRect();
+        return elRect.top - scrollerRect.top + scroller.scrollTop;
+      }
+
+      // Смещение линии чтения от верха #speech-scroller (верхняя треть = 33%)
+      function getReadingLineOffset() {
+        return scroller.clientHeight * 0.33;
+      }
+
+      function updateUI() {
+        const isOvertime = elapsedSeconds > TOTAL_SECONDS;
+
+        // 1. Цифры таймера
+        if (isOvertime) {
+          const over = elapsedSeconds - TOTAL_SECONDS;
+          timerMain.textContent = `+${formatTime(over)}`;
+          timerSub.textContent = 'превышение';
+          timerMain.classList.remove('text-slate-900', 'dark:text-white');
+          timerMain.classList.add('text-rose-600', 'dark:text-rose-400');
+        } else {
+          timerMain.classList.remove('text-rose-600', 'dark:text-rose-400');
+          timerMain.classList.add('text-slate-900', 'dark:text-white');
+          if (displayMode === 'elapsed') {
+            timerMain.textContent = formatTime(elapsedSeconds);
+            timerSub.textContent = '/ 30:00';
+          } else {
+            timerMain.textContent = formatTime(TOTAL_SECONDS - elapsedSeconds);
+            timerSub.textContent = 'осталось';
+          }
+        }
+
+        // 2. Бейдж текущей части
+        const partIdx = getCurrentPartIndex(elapsedSeconds);
+        const part = PARTS[partIdx];
+        if (isOvertime) {
+          currentPartBadge.style.backgroundColor = '#dc2626';
+          currentPartName.textContent = 'Время вышло';
+          currentPartLeft.textContent = `+${formatTime(elapsedSeconds - TOTAL_SECONDS)}`;
+        } else {
+          currentPartBadge.style.backgroundColor = part.color;
+          currentPartName.textContent = part.name;
+          const partRemaining = Math.max(0, part.end - elapsedSeconds);
+          currentPartLeft.textContent = `ост. ${formatTime(partRemaining)}`;
+        }
+
+        // 3. Полоса прогресса и бегунок
+        const pct = Math.min(100, (elapsedSeconds / TOTAL_SECONDS) * 100);
+        progressOverlay.style.width = `${pct}%`;
+        playhead.style.left = `calc(${pct}% - 2px)`;
+
+        // 4. Активный сегмент
+        segments.forEach((seg, idx) => {
+          if (idx === partIdx && !isOvertime) {
+            seg.classList.add('segment-active');
+          } else {
+            seg.classList.remove('segment-active');
+          }
+        });
+
+        // 5. Бейдж «● ПО ВРЕМЕНИ СЕЙЧАС» в тексте
+        sections.forEach((secEl, idx) => {
+          const badge = secEl.querySelector('.part-now-badge');
+          if (!badge) return;
+          if (idx === partIdx && (isRunning || elapsedSeconds > 0)) {
+            badge.classList.remove('hidden');
+          } else {
+            badge.classList.add('hidden');
+          }
+        });
+      }
+
+      // Компактный режим шапки
+      function applyCompactHeader() {
+        if (isCompactHeader) {
+          extraControlsRow.classList.add('hidden');
+          compactToggleIcon.textContent = '▼';
+        } else {
+          extraControlsRow.classList.remove('hidden');
+          compactToggleIcon.textContent = '▲';
+        }
+      }
+
+      compactToggleBtn.addEventListener('click', () => {
+        isCompactHeader = !isCompactHeader;
+        try { localStorage.setItem(COMPACT_HEADER_KEY, String(isCompactHeader)); } catch (e) {}
+        applyCompactHeader();
+      });
+
+      // Wake Lock API
+      async function requestWakeLock() {
+        try {
+          if ('wakeLock' in navigator && !wakeLock) {
+            wakeLock = await navigator.wakeLock.request('screen');
+            wakeLock.addEventListener('release', () => { wakeLock = null; });
+          }
+        } catch (err) {}
+      }
+
+      function releaseWakeLock() {
+        try {
+          if (wakeLock) {
+            wakeLock.release();
+            wakeLock = null;
+          }
+        } catch (err) {}
+      }
+
+      document.addEventListener('visibilitychange', () => {
+        if (document.visibilityState === 'visible' && isRunning) {
+          requestWakeLock();
+          lastFrameTime = performance.now();
+        }
+      });
+
+      /* =====================================================================
+         АВТОПРОКРУТКА СТРОГО ЧЕРЕЗ #speech-scroller (scroller.scrollTop)
+         ===================================================================== */
+      function updateAutoScrollControlsUI() {
+        if (autoScrollEnabled) {
+          autoScrollLabel.textContent = 'Автопрокрутка: ВКЛ';
+          autoScrollToggleBtn.className = 'px-2.5 py-1.5 rounded-lg font-semibold flex items-center gap-1 bg-blue-600 hover:bg-blue-700 text-white shadow-sm transition active:scale-95';
+        } else {
+          autoScrollLabel.textContent = 'Автопрокрутка: ВЫКЛ';
+          autoScrollToggleBtn.className = 'px-2.5 py-1.5 rounded-lg font-semibold flex items-center gap-1 bg-slate-200 dark:bg-slate-800 text-slate-700 dark:text-slate-300 border border-slate-300 dark:border-slate-700 transition active:scale-95';
+        }
+
+        speedValueLabel.textContent = `${speedMultiplier.toFixed(1)}x`;
+
+        if (guideEnabled) {
+          guideToggleLabel.textContent = 'Линия: ВКЛ';
+          readingGuide.style.opacity = '1';
+        } else {
+          guideToggleLabel.textContent = 'Линия: ВЫКЛ';
+          readingGuide.style.opacity = '0';
+        }
+      }
+
+      function setScrollStatus(text, tone) {
+        scrollStatusBadge.textContent = text;
+        scrollStatusBadge.className = 'hidden sm:block px-2.5 py-1.5 rounded-xl text-xs font-medium transition-colors ';
+        if (tone === 'active') {
+          scrollStatusBadge.className += 'bg-emerald-100 text-emerald-800 dark:bg-emerald-950/70 dark:text-emerald-300';
+        } else if (tone === 'manual') {
+          scrollStatusBadge.className += 'bg-amber-100 text-amber-800 dark:bg-amber-950/70 dark:text-amber-300';
+        } else {
+          scrollStatusBadge.className += 'bg-slate-100/90 text-slate-500 dark:bg-slate-800/90 dark:text-slate-400';
+        }
+      }
+
+      // Расчёт скорости прокрутки (px/сек) по реальной высоте текущей части в #speech-scroller
+      function getCurrentPartScrollSpeedPxPerSec() {
+        const partIdx = getCurrentPartIndex(elapsedSeconds);
+        const part = PARTS[partIdx];
+        const partDuration = Math.max(1, part.end - part.start);
+        const secEl = document.getElementById(part.id);
+        if (!secEl) return 12 * speedMultiplier;
+
+        const basePxPerSec = secEl.offsetHeight / partDuration;
+        return basePxPerSec * speedMultiplier;
+      }
+
+      // Позиционирование #speech-scroller при сдвиге -1м / +1м
+      function syncScrollPositionToElapsed() {
+        const readingOffset = getReadingLineOffset();
+        const clampedSec = Math.min(elapsedSeconds, TOTAL_SECONDS - 1);
+        const partIdx = getCurrentPartIndex(clampedSec);
+        const part = PARTS[partIdx];
+        const secEl = document.getElementById(part.id);
+        if (!secEl) return;
+
+        const partDuration = Math.max(1, part.end - part.start);
+        const progressInPart = Math.min(1, Math.max(0, (clampedSec - part.start) / partDuration));
+        const sectionTop = getElementTopInScroller(secEl);
+        const targetTop = sectionTop + progressInPart * secEl.offsetHeight - readingOffset;
+
+        isProgrammaticScroll = true;
+        pixelCarry = 0;
+        scroller.scrollTo({ top: Math.max(0, targetTop), behavior: 'smooth' });
+        setTimeout(() => { isProgrammaticScroll = false; }, 650);
+      }
+
+      // Цикл requestAnimationFrame с накопителем pixelCarry и прямым scroller.scrollTop
+      function autoScrollLoop(now) {
+        if (!isRunning) {
+          rafId = null;
+          return;
+        }
+
+        if (lastFrameTime === null) lastFrameTime = now;
+        const dt = Math.min(0.1, (now - lastFrameTime) / 1000);
+        lastFrameTime = now;
+
+        if (!autoScrollEnabled) {
+          setScrollStatus('Автопрокрутка выкл.', 'idle');
+        } else if (now < manualPauseUntil) {
+          const leftSec = Math.ceil((manualPauseUntil - now) / 1000);
+          setScrollStatus(`Ручная пауза (${leftSec}с)...`, 'manual');
+        } else {
+          const maxScroll = scroller.scrollHeight - scroller.clientHeight;
+          if (scroller.scrollTop >= maxScroll - 2) {
+            setScrollStatus('Конец текста', 'idle');
+          } else {
+            const pxPerSec = getCurrentPartScrollSpeedPxPerSec();
+            pixelCarry += pxPerSec * dt;
+
+            if (Math.abs(pixelCarry) >= 1) {
+              const step = Math.trunc(pixelCarry);
+              pixelCarry -= step;
+              isProgrammaticScroll = true;
+              scroller.scrollTop += step;
+              isProgrammaticScroll = false;
+            }
+            setScrollStatus(`Прокрутка ${speedMultiplier.toFixed(1)}x`, 'active');
+          }
+        }
+
+        rafId = requestAnimationFrame(autoScrollLoop);
+      }
+
+      function startAutoScrollLoop() {
+        if (rafId !== null) cancelAnimationFrame(rafId);
+        lastFrameTime = performance.now();
+        pixelCarry = 0;
+        rafId = requestAnimationFrame(autoScrollLoop);
+      }
+
+      function stopAutoScrollLoop() {
+        if (rafId !== null) {
+          cancelAnimationFrame(rafId);
+          rafId = null;
+        }
+        lastFrameTime = null;
+        pixelCarry = 0;
+        setScrollStatus('Пауза', 'idle');
+      }
+
+      // Умная 3-секундная ручная пауза ТОЛЬКО внутри #speech-scroller (wheel и touchmove)
+      function triggerManualScrollPause() {
+        if (!isRunning || !autoScrollEnabled || isProgrammaticScroll) return;
+        manualPauseUntil = performance.now() + 3000;
+        pixelCarry = 0;
+        setScrollStatus('Ручная пауза (3с)...', 'manual');
+      }
+
+      scroller.addEventListener('wheel', triggerManualScrollPause, { passive: true });
+      scroller.addEventListener('touchmove', triggerManualScrollPause, { passive: true });
+
+      // Кнопки управления автопрокруткой
+      autoScrollToggleBtn.addEventListener('click', () => {
+        autoScrollEnabled = !autoScrollEnabled;
+        try { localStorage.setItem(AUTOSCROLL_ENABLED_KEY, String(autoScrollEnabled)); } catch (e) {}
+        updateAutoScrollControlsUI();
+        if (!autoScrollEnabled) {
+          setScrollStatus('Автопрокрутка выкл.', 'idle');
+        } else if (isRunning) {
+          manualPauseUntil = 0;
+          lastFrameTime = performance.now();
+        }
+      });
+
+      function changeSpeed(delta) {
+        speedMultiplier = Math.round(Math.min(1.6, Math.max(0.6, speedMultiplier + delta)) * 10) / 10;
+        try { localStorage.setItem(AUTOSCROLL_SPEED_KEY, String(speedMultiplier)); } catch (e) {}
+        updateAutoScrollControlsUI();
+      }
+
+      speedDecBtn.addEventListener('click', () => changeSpeed(-0.1));
+      speedIncBtn.addEventListener('click', () => changeSpeed(0.1));
+
+      guideToggleBtn.addEventListener('click', () => {
+        guideEnabled = !guideEnabled;
+        try { localStorage.setItem(GUIDE_ENABLED_KEY, String(guideEnabled)); } catch (e) {}
+        updateAutoScrollControlsUI();
+      });
+
+      // Старт / Пауза
+      function toggleTimer() {
+        if (isRunning) {
+          clearInterval(timerInterval);
+          timerInterval = null;
+          isRunning = false;
+          startPauseIcon.textContent = '▶';
+          startPauseLabel.textContent = 'Старт';
+          startPauseBtn.classList.remove('bg-amber-600', 'hover:bg-amber-700');
+          startPauseBtn.classList.add('bg-emerald-600', 'hover:bg-emerald-700');
+          releaseWakeLock();
+          stopAutoScrollLoop();
+          updateUI();
+        } else {
+          isRunning = true;
+          startPauseIcon.textContent = '⏸';
+          startPauseLabel.textContent = 'Пауза';
+          startPauseBtn.classList.remove('bg-emerald-600', 'hover:bg-emerald-700');
+          startPauseBtn.classList.add('bg-amber-600', 'hover:bg-amber-700');
+          requestWakeLock();
+          updateUI();
+          manualPauseUntil = 0;
+          startAutoScrollLoop();
+          timerInterval = setInterval(() => {
+            elapsedSeconds += 1;
+            updateUI();
+          }, 1000);
+        }
+      }
+
+      startPauseBtn.addEventListener('click', toggleTimer);
+
+      // Переключение Прошло / Осталось
+      timerDisplayBtn.addEventListener('click', () => {
+        displayMode = displayMode === 'elapsed' ? 'remaining' : 'elapsed';
+        updateUI();
+      });
+
+      // -1м / +1м
+      minusMinBtn.addEventListener('click', () => {
+        elapsedSeconds = Math.max(0, elapsedSeconds - 60);
+        updateUI();
+        if (autoScrollEnabled) syncScrollPositionToElapsed();
+      });
+
+      plusMinBtn.addEventListener('click', () => {
+        elapsedSeconds += 60;
+        updateUI();
+        if (autoScrollEnabled) syncScrollPositionToElapsed();
+      });
+
+      // Безопасный сброс (2 нажатия)
+      resetBtn.addEventListener('click', () => {
+        if (elapsedSeconds === 0 && !isRunning) return;
+
+        if (!resetConfirmPending) {
+          resetConfirmPending = true;
+          resetBtn.textContent = 'Точно?';
+          resetBtn.classList.add('bg-rose-600', 'text-white', 'border-rose-600');
+          clearTimeout(resetConfirmTimeout);
+          resetConfirmTimeout = setTimeout(() => {
+            resetConfirmPending = false;
+            resetBtn.textContent = 'Сброс';
+            resetBtn.classList.remove('bg-rose-600', 'text-white', 'border-rose-600');
+          }, 3000);
+        } else {
+          clearTimeout(resetConfirmTimeout);
+          resetConfirmPending = false;
+          resetBtn.textContent = 'Сброс';
+          resetBtn.classList.remove('bg-rose-600', 'text-white', 'border-rose-600');
+
+          if (isRunning) toggleTimer();
+          elapsedSeconds = 0;
+          manualPauseUntil = 0;
+          pixelCarry = 0;
+          updateUI();
+          setScrollStatus('Готово', 'idle');
+          isProgrammaticScroll = true;
+          scroller.scrollTo({ top: 0, behavior: 'smooth' });
+          setTimeout(() => { isProgrammaticScroll = false; }, 650);
+        }
+      });
+
+      // Клик по сегментам цветной шкалы — прокрутка #speech-scroller к нужному разделу
+      segments.forEach((seg) => {
+        seg.addEventListener('click', () => {
+          const idx = parseInt(seg.getAttribute('data-index'), 10);
+          if (isNaN(idx) || !PARTS[idx]) return;
+
+          elapsedSeconds = PARTS[idx].start;
+          updateUI();
+
+          const targetEl = document.getElementById(PARTS[idx].id);
+          if (!targetEl) return;
+
+          const topPos = getElementTopInScroller(targetEl) - 16;
+          isProgrammaticScroll = true;
+          manualPauseUntil = 0;
+          pixelCarry = 0;
+          scroller.scrollTo({ top: Math.max(0, topPos), behavior: 'smooth' });
+          setTimeout(() => { isProgrammaticScroll = false; }, 650);
+        });
+      });
+
+      // Размер шрифта A− / A+
+      const FONT_KEY = 'rech14_font_size';
+      let currentFontSize = parseInt(localStorage.getItem(FONT_KEY), 10) || 20;
+
+      function applyFontSize(size) {
+        currentFontSize = Math.min(32, Math.max(14, size));
+        document.documentElement.style.setProperty('--speech-font-size', `${currentFontSize}px`);
+        try { localStorage.setItem(FONT_KEY, String(currentFontSize)); } catch (e) {}
+      }
+      applyFontSize(currentFontSize);
+
+      fontDecBtn.addEventListener('click', () => applyFontSize(currentFontSize - 2));
+      fontIncBtn.addEventListener('click', () => applyFontSize(currentFontSize + 2));
+
+      // Светлая / Тёмная тема
+      const THEME_KEY = 'rech14_theme';
+      function applyTheme(theme) {
+        if (theme === 'dark') {
+          document.documentElement.classList.add('dark');
+          themeIcon.textContent = '☀️';
+        } else {
+          document.documentElement.classList.remove('dark');
+          themeIcon.textContent = '🌙';
+        }
+        try { localStorage.setItem(THEME_KEY, theme); } catch (e) {}
+      }
+
+      const savedTheme = localStorage.getItem(THEME_KEY) ||
+        (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+      applyTheme(savedTheme);
+
+      themeToggleBtn.addEventListener('click', () => {
+        const isDark = document.documentElement.classList.contains('dark');
+        applyTheme(isDark ? 'light' : 'dark');
+      });
+
+      // Скачать автономный index.html
+      downloadBtn.addEventListener('click', () => {
+        try {
+          const htmlContent = '<!DOCTYPE html>\n' + document.documentElement.outerHTML;
+          const blob = new Blob([htmlContent], { type: 'text/html;charset=utf-8' });
+          const url = URL.createObjectURL(blob);
+          const a = document.createElement('a');
+          a.href = url;
+          a.download = 'index.html';
+          document.body.appendChild(a);
+          a.click();
+          document.body.removeChild(a);
+          URL.revokeObjectURL(url);
+        } catch (err) {
+          console.error('Ошибка при скачивании index.html:', err);
+        }
+      });
+
+      // Инициализация
+      applyCompactHeader();
+      updateAutoScrollControlsUI();
+      updateUI();
+    })();
+
+    // Безопасная регистрация Service Worker для офлайн-работы
+    if ('serviceWorker' in navigator) {
+      window.addEventListener('load', () => {
+        navigator.serviceWorker.register('./sw.js').catch(() => {});
+      });
+    }
+  </script>
+</body>
+</html>
